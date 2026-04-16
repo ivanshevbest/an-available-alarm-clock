@@ -1,0 +1,477 @@
+/* ДОБАВЛЕНО: Анимированный градиентный фон */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.3s ease, font-size 0.3s ease;
+  margin: 0;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #ff8a00, #e52e71, #3a7bd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#highContrastBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.3s;
+  color: #fff;
+}
+
+#highContrastBtn:hover,
+#highContrastBtn:focus {
+  transform: scale(1.2);
+  outline: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.high-contrast {
+  filter: invert(90%) contrast(150%) hue-rotate(180deg);
+}
+
+.high-contrast * {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+.high-contrast .clock,
+.high-contrast .alarm-item,
+.high-contrast button {
+  border: 2px solid #fff !important;
+}
+
+.high-contrast .container {
+  font-size: 1.3em;
+}
+
+.hidden {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.clock {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 20px 0;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.alarm-set input {
+  padding: 12px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  width: 70%;
+  margin-right: 10px;
+}
+
+.alarm-set button,
+#stopAlarmBtn {
+  padding: 12px 16px;
+  font-size: 1rem;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.alarm-set button:hover,
+.alarm-set button:focus,
+#stopAlarmBtn:hover,
+#stopAlarmBtn:focus {
+  background: #ff5252;
+  outline: 2px solid #fff;
+}
+
+.alarms-list {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.alarm-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alarm-item button {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.alarm-item button:hover,
+.alarm-item button:focus {
+  background: #e02a2a;
+  outline: 2px solid #fff;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+  .clock {
+    font-size: 2.2rem;
+  }
+}
+/* === ДОБАВЛЕНО: Обводка поля ввода в режиме слабовидящих === */
+
+.high-contrast .alarm-set input {
+  border: 2px solid #fff !important;
+  background: #000 !important;
+  color: #fff !important;
+  outline: none;
+}
+
+.high-contrast .alarm-set input:focus {
+  outline: 3px solid #00ff00 !important; /* Зелёная подсветка при фокусе */
+  outline-offset: 2px;
+}
+
+/* Обеспечиваем видимость кнопок */
+.high-contrast .alarm-set button,
+.high-contrast #stopAlarmBtn {
+  border: 2px solid #fff !important;
+}
+/* ===============================страница таймера============================= */
+/* Стили для таймера */
+.timer-container {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#timerDisplay {
+    font-size: 3rem;
+    margin: 20px 0;
+    padding: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.timer-controls {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.timer-controls button,
+#timerInput {
+    padding: 12px 24px;
+    margin: 0 10px;
+    font-size: 1rem;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;}
+/* Основные стили для кнопок таймера */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+/* Стили для разных типов кнопок */
+.btn-primary {
+    background: #ff6b6b;
+    color: #fff;
+    border: none;
+}
+
+.btn-success {
+    background: #4caf50;
+    color: #fff;
+    border: none;
+}
+
+.btn-danger {
+    background: #f44336;
+    color: #fff;
+    border: none;
+}
+
+.btn-warning {
+    background: #ff9800;
+    color: #fff;
+    border: none;
+}
+
+/* Эффекты при наведении */
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Активная кнопка */
+.btn.active {
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Для отключенных кнопок */
+.btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Адаптивные стили */
+@media (max-width: 768px) {
+    .btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-group {
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        margin-bottom: 10px;
+    }
+}
+/* Стили для кнопки перехода к таймеру */
+#timerBtn {
+    display: inline-block;
+    padding: 15px 25px;
+    margin: 15px 0;
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #ff6b6b;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#timerBtn:hover {
+    background-color: #ff4d4d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#timerBtn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,107,107,0.6);
+}
+
+/* Версия для режима высокой контрастности */
+.high-contrast #timerBtn {
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.high-contrast #timerBtn:hover {
+    background-color: #222;
+    border-color: #fff;
+}
+/* Стили для кнопки возврата к будильнику */
+#backToAlarm {
+    display: inline-block;
+    padding: 14px 28px;
+    margin: 20px 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+    background-color: #ff6b6b;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+#backToAlarm:hover {
+    background-color: #ff4d4d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#backToAlarm:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,107,107,0.6);
+}
+
+/* Версия для режима высокой контрастности */
+.high-contrast #backToAlarm {
+    background-color: #000;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.high-contrast #backToAlarm:hover {
+    background-color: #222;
+    border-color: #fff;
+}
+
+/* Адаптивные стили */
+@media (max-width: 768px) {
+    #backToAlarm {
+        padding: 12px 20px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #backToAlarm {
+        margin: 15px 0;
+        padding: 10px 18px;
+        font-size: 1rem;
+    }
+}
+/* Стили для футера */
+.footer {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .copyright {
+        font-size: 0.8rem;
+    }
+}
+
+/* Версия для режима высокой контрастности */
+.high-contrast .footer {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #000;
+}
+
+.high-contrast .copyright {
+    opacity: 1;
+}
+
+/*Анимированный водяной зн*/
+.footer {
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Стили для заголовка */
+.gradient-text {
+    background: linear-gradient(90deg, #ff8a00, #e52e71, #3a7bd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Особые стили для режима контрастности */
+.high-contrast .gradient-text {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+    background-clip: initial;
+    color: #fff; /* Белый цвет текста в темном режиме */
+    font-size: 2.2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Адаптивные стили для заголовка */
+@media (max-width: 768px) {
+    .gradient-text {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gradient-text {
+        font-size: 1.6rem;
+    }
+}
+/*==================================темы===========================*/
