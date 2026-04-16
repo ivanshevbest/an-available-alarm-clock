@@ -1,0 +1,66 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступный будильник</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Доступный будильник с поддержкой незрячих и слабовидящих">
+</head>
+<body> 
+    <!-- Кнопка режима слабовидящих -->
+    <button id="highContrastBtn" aria-label="Включить режим высокой контрастности" aria-pressed="false">👁️</button>
+
+    <div class="container" role="main" aria-label="Будильник">
+        <h2 class="gradient-text">Доступный будильник</h2>
+        
+        <div class="clock" id="time" aria-live="polite" aria-atomic="true">00:00:00</div>
+        
+        <div class="alarm-set">
+            <label for="alarmTime" class="sr-only">Выберите время будильника</label>
+            <input type="time" id="alarmTime" name="alarmTime" aria-label="Время будильника">
+            <button id="setAlarmBtn" aria-label="Установить будильник">Установить</button>
+        </div>
+        
+        <div class="alarms-list" id="alarmsList" aria-live="polite"></div>
+        
+        <!-- Кнопка остановки будильника -->
+        <div id="alarmControls" class="hidden">
+            <button id="stopAlarmBtn" aria-label="Остановить будильник">⏹ Остановить</button>
+        </div> 
+        
+        <!-- Кнопка перехода к таймеру -->
+        <button id="timerBtn">Таймер</button>
+    </div>
+
+    <!-- ЗДЕСЬ НАЧИНАЕТСЯ БЛОК ДЛЯ ТАЙМЕРА -->
+    <div class="timer-container" id="timerContainer" style="display:none;">
+        <h2 class="gradient-text">Таймер</h2>
+        
+        <div class="timer-display">
+            <div id="timerDisplay">00:00:00</div>
+        </div>
+        
+        <!-- МЕСТО ДЛЯ ВНЕДРЕНИЯ ВАШЕГО КОДА ТАЙМЕРА -->
+        <div class="timer-controls">
+            
+            <input type="text" id="timerInput" placeholder="ЧЧ:ММ:СС">
+            <button id="setTimerBtn">Установить</button>
+            <button id="startStopBtn">Старт</button>
+            <button id="resetBtn">Сброс</button>
+        </div>
+        
+        <button id="backToAlarm">Вернуться к будильнику</button>
+    </div>
+    <!-- КОНЕЦ БЛОКА ДЛЯ ТАЙМЕРА -->
+
+    <audio id="alarm-tone" src="https://cdn.pixabay.com/audio/2022/03/25/audio_0e3b4a83c4.mp3" preload="auto"></audio>
+    <audio id="timer-sound" src="https://cdn.pixabay.com/audio/2022/03/25/audio_0e3b4a83c4.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+    <footer class="footer">
+    <div class="copyright">
+        © Вахрушев И.Г. 2026г.
+    </div>
+</footer>
+   
+
